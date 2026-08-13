@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Driven Micro CRM & Advanced Inventory Suite</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-slate-900 text-slate-100 min-h-screen">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-slate-800 border-l border-slate-700 flex-shrink-0 flex flex-col no-print">
+            <div class="p-6 border-b border-slate-700">
+                <h1 class="text-xl font-bold text-blue-400">
+                    <svg class="w-8 h-8 inline-block ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z">
+                        </path>
+                    </svg>
+                    نظام إدارة المخزون
+                </h1>
+            </div>
+            <nav class="p-4 space-y-2">
+                <button onclick="switchView('materials')"
+                    class="sidebar-item active w-full text-right px-4 py-3 rounded-lg transition-all hover:bg-slate-700 flex items-center gap-3"
+                    data-view="materials">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                    </svg>
+                    بطاقات المادة
+                </button>
+                <button onclick="switchView('purchase')"
+                    class="sidebar-item w-full text-right px-4 py-3 rounded-lg transition-all hover:bg-slate-700 flex items-center gap-3"
+                    data-view="purchase">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z">
+                        </path>
+                    </svg>
+                    فاتورة شراء
+                </button>
+                <button onclick="switchView('inventory')"
+                    class="sidebar-item w-full text-right px-4 py-3 rounded-lg transition-all hover:bg-slate-700 flex items-center gap-3"
+                    data-view="inventory">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
+                        </path>
+                    </svg>
+                    إدارة المخزون
+                </button>
+                <button onclick="switchView('chat-parser')"
+                    class="sidebar-item w-full text-right px-4 py-3 rounded-lg transition-all hover:bg-slate-700 flex items-center gap-3"
+                    data-view="chat-parser">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z">
+                        </path>
+                    </svg>
+                    محلل المحادثات
+                </button>
+                <button onclick="switchView('sales-pipeline')"
+                    class="sidebar-item w-full text-right px-4 py-3 rounded-lg transition-all hover:bg-slate-700 flex items-center gap-3"
+                    data-view="sales-pipeline">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2">
+                        </path>
+                    </svg>
+                    مسار المبيعات
+                </button>
+                <button onclick="switchView('suppliers')"
+                    class="sidebar-item w-full text-right px-4 py-3 rounded-lg transition-all hover:bg-slate-700 flex items-center gap-3"
+                    data-view="suppliers">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z">
+                        </path>
+                    </svg>
+                    الموردون
+                </button>
+                <button onclick="switchView('analytics')"
+                    class="sidebar-item w-full text-right px-4 py-3 rounded-lg transition-all hover:bg-slate-700 flex items-center gap-3"
+                    data-view="analytics">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z">
+                        </path>
+                    </svg>
+                    دراسة حركة المبيعات
+                </button>
+            </nav>
+            <div class="mt-auto border-t border-slate-700 p-4 no-print">
+                <button id="logout-btn-wh" type="button"
+                    class="w-full text-right px-4 py-3 rounded-lg transition-all bg-red-600 hover:bg-red-700 text-white font-semibold flex items-center justify-center gap-3">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1">
+                        </path>
+                    </svg>
+                    تسجيل الخروج
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto p-8">
+            <!-- Welcome Header -->
+            <div id="wh-welcome-header"
+                class="mb-8 p-6 rounded-2xl border-2 border-slate-700 bg-gradient-to-l from-slate-800 to-slate-900 shadow-lg no-print">
+                <div class="flex items-start justify-between flex-wrap gap-4">
+                    <div class="flex-1">
+                        <h2 id="welcome-manager-line" class="text-3xl font-extrabold text-blue-400 tracking-wide mb-2">
+                            مرحباً
+                        </h2>
+                        <p id="welcome-warehouse-line" class="text-lg text-slate-400 font-semibold">
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button id="wh-logout-action" type="button"
+                            class="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-xl font-bold transition-all shadow-lg shadow-red-900/40 border-t-2 border-t-red-400">
+                            تسجيل الخروج
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- Materials View -->
+            <div id="view-materials" class="view">
+                <h2 class="text-3xl font-bold text-blue-400 mb-8">بطاقات المادة</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700">
+                        <h3 class="text-xl font-semibold mb-6">إضافة بطاقة مادة جديدة</h3>
+                        <form id="material-form" class="space-y-4">
+                            <input type="hidden" id="material-id">
+                            <div>
+                                <label class="block text-sm mb-2">Product Code / كود المنتج</label>
+                                <input type="text" id="material-code" required
+                                    class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm mb-2">Product Name / اسم المنتج</label>
+                                <input type="text" id="material-name" required
+                                    class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm mb-2">Category / الفئة</label>
+                                <input type="text" id="material-category" required
+                                    class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm mb-2">العملة / Currency</label>
+                                <div
+                                    class="w-full bg-slate-800 border border-blue-800 rounded-lg px-4 py-3 font-bold text-blue-400 text-center cursor-default border-dashed">
+                                    🇸🇾 الليرة السورية (SYP)
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm mb-2">Product Image URL (Optional) / رابط صورة المنتج
+                                    (اختياري)</label>
+                                <input type="url" id="material-image"
+                                    class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500">
+                            </div>
+                            <button type="submit"
+                                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition-all">
+                                Save / حفظ
+                            </button>
+                        </form>
+                    </div>
+                    <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700">
+                        <h3 class="text-xl font-semibold mb-6">Materials List / قائمة المواد</h3>
+                        <div id="materials-list" class="space-y-4 max-h-[500px] overflow-y-auto"></div>
+                    </div>
+                </div>
+                <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 mt-8">
+                    <h3 class="text-xl font-semibold mb-6">سجل حركة المادة / Material Movement Ledger</h3>
+                    <div class="grid grid-cols-1 lg:grid-cols-4 gap-4 mb-4">
+                        <div>
+                            <label class="block text-sm mb-2">Filter by Supplier / فلترة حسب المورد</label>
+                            <select id="ledger-filter-supplier"
+                                class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500">
+                                <option value="">All Suppliers / جميع الموردون</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm mb-2">Filter by Date / فلترة حسب التاريخ</label>
+                            <input type="date" id="ledger-filter-date"
+                                class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm mb-2">Filter by Product / فلترة حسب اسم المادة</label>
+                            <select id="ledger-filter-product"
+                                class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500">
+                                <option value="">All Products / جميع المواد</option>
+                            </select>
+                        </div>
+                        <div class="flex items-end">
+                            <button onclick="applyLedgerFilters()"
+                                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition-all">
+                                تطبيق الفلترة / Apply Filter
+                            </button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead class="bg-slate-700">
+                                <tr>
+                                    <th class="px-4 py-2 text-right">Transaction Type / نوع الحركة</th>
+                                    <th class="px-4 py-2 text-right">Invoice Number / رقم الفاتورة</th>
+                                    <th class="px-4 py-2 text-right">Supplier/Client / المورد/العميل</th>
+                                    <th class="px-4 py-2 text-right">Product Name / اسم المادة</th>
+                                    <th class="px-4 py-2 text-right">Date / التاريخ</th>
+                                    <th class="px-4 py-2 text-right">Quantity / الكمية</th>
+                                    <th class="px-4 py-2 text-right">Unit Price / سعر الوحدة</th>
+                                    <th class="px-4 py-2 text-right">Total Value / إجمالي القيمة</th>
+                                </tr>
+                            </thead>
+                            <tbody id="material-ledger-table"></tbody>
+                            <tfoot id="material-ledger-footer"
+                                class="bg-blue-900 bg-opacity-50 border-t-4 border-blue-500">
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Purchase View -->
+            <div id="view-purchase" class="view hidden">
+                <h2 class="text-3xl font-bold text-blue-400 mb-8">فاتورة شراء</h2>
+                <!-- Liquidity Guard Abort Banner Placeholder (Exact Arabic Text from Spec) -->
+                <div id="liquidity-guard-banner" class="hidden mb-6"></div>
+                <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 mb-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-sm mb-2">Invoice Number / رقم الفاتورة</label>
+                            <input type="text" id="purchase-invoice-num" readonly
+                                class="w-full bg-slate-800 border border-slate-600 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500 cursor-not-allowed">
+                        </div>
+                        <div>
+                            <label class="block text-sm mb-2">Select Supplier / اختر المورد</label>
+                            <select id="purchase-supplier"
+                                class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500">
+                                <option value="">Select Supplier / اختر المورد</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm mb-2">Payment Method / طريقة الدفع</label>
+                            <select id="purchase-payment-method"
+                                class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500">
+                                <option value="">Select Payment Method / اختر طريقة الدفع</option>
+                                <option value="cash">نقداً (Cash)</option>
+                                <option value="deferred">آجل (Deferred / On Account)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 mb-6">
+                    <h3 class="text-xl font-semibold mb-4">Items / العناصر</h3>
+                    <div class="overflow-x-auto mb-4">
+                        <table class="w-full text-sm">
+                            <thead class="bg-slate-700">
+                                <tr>
+                                    <th class="px-4 py-2 text-right">Select Product / اختر المنتج</th>
+                                    <th class="px-4 py-2 text-right">Capital Cost Price / سعر رأس المال</th>
+                                    <th class="px-4 py-2 text-right">Retail Selling Price / سعر المبيع</th>
+                                    <th class="px-4 py-2 text-right">Purchased Quantity / الكمية المشتراة</th>
+                                    <th class="px-4 py-2 text-right">Actions / الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="purchase-items-table"></tbody>
+                        </table>
+                    </div>
+                    <button onclick="addPurchaseRow()"
+                        class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition-all">
+                        Add Row / إضافة سطر
+                    </button>
+                    <div class="mt-4 text-xl font-bold text-green-400" id="purchase-total-display">
+                        Total Capital Cost / إجمالي تكلفة رأس المال: 0
+                    </div>
+                </div>
+                <div class="flex justify-between items-center">
+                    <button onclick="commitPurchaseInvoice()" id="commit-purchase-btn"
+                        class="bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-6 rounded-lg transition-all">
+                        Confirm & Commit Invoice / تأكيد وتسجيل الفاتورة
+                    </button>
+                    <div class="flex gap-2">
+                        <button onclick="navigatePurchaseInvoice(-1)" id="prev-purchase-btn"
+                            class="bg-slate-600 hover:bg-slate-700 text-white font-semibold py-2 px-4 rounded-lg transition-all">
+                            Previous / السابق
+                        </button>
+                        <span id="purchase-nav-info" class="text-slate-400 py-2 px-2">- / -</span>
+                        <button onclick="navigatePurchaseInvoice(1)" id="next-purchase-btn"
+                            class="bg-slate-600 hover:bg-slate-700 text-white font-semibold py-2 px-4 rounded-lg transition-all">
+                            Next / التالي
+                        </button>
+                    </div>
+                </div>
+                <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 mt-6">
+                    <h3 class="text-xl font-semibold mb-6">سجل فواتير الشراء الحالية</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead class="bg-slate-700">
+                                <tr>
+                                    <th class="px-4 py-2 text-right">Invoice / الفاتورة</th>
+                                    <th class="px-4 py-2 text-right">Supplier / المورد</th>
+                                    <th class="px-4 py-2 text-right">Items / العناصر</th>
+                                    <th class="px-4 py-2 text-right">Total Cost / التكلفة الإجمالية</th>
+                                    <th class="px-4 py-2 text-right">Payment Method / طريقة الدفع</th>
+                                    <th class="px-4 py-2 text-right">Actions / الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="purchases-table"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Inventory View -->
+            <div id="view-inventory" class="view hidden">
+                <h2 class="text-3xl font-bold text-blue-400 mb-8">إدارة المخزون</h2>
+                <!-- Inventory KPI Dashboard Cards -->
+                <div id="inventory-kpi-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-slate-800 p-5 rounded-2xl border border-slate-700 border-t-4 border-t-blue-500">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="text-slate-400 text-xs font-semibold">Total Physical Units</h4>
+                            <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                            </svg>
+                        </div>
+                        <p class="text-3xl font-bold text-blue-400 mb-1" id="kpi-total-units">0</p>
+                        <p class="text-slate-500 text-xs">إجمالي المواد كعدد قطع</p>
+                    </div>
+                    <div class="bg-slate-800 p-5 rounded-2xl border border-slate-700 border-t-4 border-t-green-500">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="text-slate-400 text-xs font-semibold">Inventory Capital Value</h4>
+                            <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
+                                </path>
+                            </svg>
+                        </div>
+                        <p class="text-3xl font-bold text-green-400 mb-1" id="kpi-capital-value">0.00</p>
+                        <p class="text-slate-500 text-xs">قيمة المخزون الإجمالية</p>
+                    </div>
+                    <div class="bg-slate-800 p-5 rounded-2xl border border-slate-700 border-t-4 border-t-red-500">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="text-slate-400 text-xs font-semibold">Critical Low-Stock Count</h4>
+                            <svg class="w-5 h-5 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z">
+                                </path>
+                            </svg>
+                        </div>
+                        <p class="text-3xl font-bold text-red-400 mb-1" id="kpi-critical-count">0</p>
+                        <p class="text-slate-500 text-xs">عدد المواد الحرجة (أقل من الحد الأدنى الآمن)</p>
+                    </div>
+                    <div class="bg-slate-800 p-5 rounded-2xl border border-slate-700 border-t-4 border-t-purple-500">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="text-slate-400 text-xs font-semibold">Today's Sales Count</h4>
+                            <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z">
+                                </path>
+                            </svg>
+                        </div>
+                        <p class="text-3xl font-bold text-purple-400 mb-1" id="kpi-today-sales">0</p>
+                        <p class="text-slate-500 text-xs">عدد مبيعات اليوم</p>
+                    </div>
+                </div>
+                <div class="bg-slate-800 rounded-2xl border border-slate-700 overflow-hidden">
+                    <table class="w-full">
+                        <thead class="bg-slate-700">
+                            <tr>
+                                <th class="px-6 py-4 text-right">Code / كود المنتج</th>
+                                <th class="px-6 py-4 text-right">Name / الاسم</th>
+                                <th class="px-6 py-4 text-right">Available Qty / الكمية المتوفرة</th>
+                                <th class="px-6 py-4 text-right">Capital Cost / تكلفة رأس المال</th>
+                                <th class="px-6 py-4 text-right">Retail Price / سعر المبيع</th>
+                                <th class="px-6 py-4 text-right">Actions / الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventory-table"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Chat Parser View -->
+            <div id="view-chat-parser" class="view hidden">
+                <h2 class="text-3xl font-bold text-blue-400 mb-8">محلل المحادثات</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700">
+                        <h3 class="text-xl font-semibold mb-6">Paste Text / لصق النص</h3>
+                        <textarea id="chat-input" rows="10"
+                            class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500"
+                            placeholder="اسم العميل: [الاسم] | المدينة: [المدينة] | المنتج: [اسم المنتج] | الكمية: [العدد] | البريد الإلكتروني: [الاختياري] | طريقة الدفع: [كاش/بطاقة]"></textarea>
+                        <button onclick="parseChat()"
+                            class="w-full mt-4 bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 rounded-lg transition-all">
+                            Extract Data / استخراج البيانات
+                        </button>
+                    </div>
+                    <div id="checkout-details" class="bg-slate-800 p-6 rounded-2xl border border-slate-700 hidden">
+                        <h3 class="text-xl font-semibold mb-6">Checkout Details / تفاصيل الدفع</h3>
+                        <div id="extracted-data" class="space-y-4"></div>
+                        <button onclick="confirmLead()"
+                            class="w-full mt-6 bg-green-600 hover:bg-green-700 text-white font-semibold py-3 rounded-lg transition-all">
+                            Confirm & Add to Pipeline / تأكيد وإضافة إلى مسار المبيعات
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sales Pipeline View -->
+            <div id="view-sales-pipeline" class="view hidden">
+                <h2 class="text-3xl font-bold text-blue-400 mb-8">مسار المبيعات</h2>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700">
+                        <h3 class="text-lg font-semibold mb-4 text-yellow-400">New Lead / عميل جديد</h3>
+                        <div id="pipeline-new" class="space-y-3 min-h-[200px]"></div>
+                    </div>
+                    <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700">
+                        <h3 class="text-lg font-semibold mb-4 text-blue-400">Negotiating / قيد التفاوض</h3>
+                        <div id="pipeline-negotiating" class="space-y-3 min-h-[200px]"></div>
+                    </div>
+                    <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700">
+                        <h3 class="text-lg font-semibold mb-4 text-purple-400">Processing / قيد المعالجة</h3>
+                        <div id="pipeline-processing" class="space-y-3 min-h-[200px]"></div>
+                    </div>
+                    <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700">
+                        <h3 class="text-lg font-semibold mb-4 text-green-400">Completed / مكتمل</h3>
+                        <div id="pipeline-completed" class="space-y-3 min-h-[200px]"></div>
+                    </div>
+                </div>
+                <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700">
+                    <h3 class="text-xl font-semibold mb-6">سجل فواتير المبيعات المكتملة</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead class="bg-slate-700">
+                                <tr>
+                                    <th class="px-4 py-2 text-right">Invoice / الفاتورة</th>
+                                    <th class="px-4 py-2 text-right">Customer / العميل</th>
+                                    <th class="px-4 py-2 text-right">Product / المنتج</th>
+                                    <th class="px-4 py-2 text-right">Qty / الكمية</th>
+                                    <th class="px-4 py-2 text-right">Total / الإجمالي</th>
+                                    <th class="px-4 py-2 text-right">Actions / الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sales-invoices-table"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Suppliers View -->
+            <div id="view-suppliers" class="view hidden">
+                <h2 class="text-3xl font-bold text-blue-400 mb-8">الموردون</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700">
+                        <h3 class="text-xl font-semibold mb-6">إضافة مورد جديد</h3>
+                        <form id="supplier-form" class="space-y-4">
+                            <input type="hidden" id="supplier-id">
+                            <div>
+                                <label class="block text-sm mb-2">Supplier Name / اسم المورد</label>
+                                <input type="text" id="supplier-name" required
+                                    class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm mb-2">Phone Number / رقم الهاتف</label>
+                                <input type="text" id="supplier-phone"
+                                    class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm mb-2">Company/City / الشركة/المدينة</label>
+                                <input type="text" id="supplier-city"
+                                    class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500">
+                            </div>
+                            <button type="submit"
+                                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition-all">
+                                Save / حفظ
+                            </button>
+                        </form>
+                    </div>
+                    <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700">
+                        <h3 class="text-xl font-semibold mb-6">قائمة الموردون</h3>
+                        <div id="suppliers-list" class="space-y-4 max-h-[500px] overflow-y-auto"></div>
+                    </div>
+                </div>
+                <div id="supplier-details" class="bg-slate-800 p-6 rounded-2xl border border-slate-700 mt-8 hidden">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-xl font-semibold">سجل المورد</h3>
+                        <button onclick="closeSupplierDetails()"
+                            class="px-4 py-2 bg-slate-600 hover:bg-slate-700 text-white rounded-lg transition-all">
+                            إغلاق
+                        </button>
+                    </div>
+                    <div id="supplier-details-content"></div>
+                </div>
+            </div>
+
+            <!-- Analytics View -->
+            <div id="view-analytics" class="view hidden">
+                <h2 class="text-3xl font-bold text-blue-400 mb-8">دراسة حركة المبيعات</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 border-t-4 border-t-green-500">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="text-slate-400 text-sm">Total Revenue / إجمالي المبيعات</h4>
+                            <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
+                                </path>
+                            </svg>
+                        </div>
+                        <p id="total-revenue" class="text-3xl font-bold text-green-400">0</p>
+                    </div>
+                    <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 border-t-4 border-t-blue-500">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="text-slate-400 text-sm">Net Profit / صافي الأرباح</h4>
+                            <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                            </svg>
+                        </div>
+                        <p id="net-profit" class="text-3xl font-bold text-blue-400">0</p>
+                    </div>
+                    <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 border-t-4 border-t-amber-500">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="text-slate-400 text-sm">صندوق المال (Total Treasury Fund)</h4>
+                            <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z">
+                                </path>
+                            </svg>
+                        </div>
+                        <p id="treasury-fund" class="text-4xl font-black text-amber-400">0.00</p>
+                        <p class="text-xs text-slate-500 mt-1">السيولة النقدية المتاحة حالياً</p>
+                    </div>
+                    <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 border-t-4 border-t-yellow-500">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="text-slate-400 text-sm">Invoices / عدد الفواتير</h4>
+                            <svg class="w-5 h-5 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
+                                </path>
+                            </svg>
+                        </div>
+                        <p id="invoice-count" class="text-3xl font-bold text-yellow-400">0</p>
+                    </div>
+                </div>
+
+                <!-- Main Cash Fund Ledger -->
+                <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 mb-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-xl font-semibold text-blue-400">الصندوق الأساسي (Main Cash Fund) - سجل المعاملات
+                            المالية</h3>
+                        <div class="bg-slate-700 px-4 py-2 rounded-lg border border-slate-600">
+                            <span class="text-xs text-slate-400 ml-2">Current Treasury / رصيد الصندوق الحالي:</span>
+                            <span id="cash-fund-running-balance" class="text-2xl font-black text-amber-400">0.00</span>
+                        </div>
+                    </div>
+
+                    <!-- Dual-Directional Transaction Form -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
+                        <div class="lg:col-span-1">
+                            <label class="block text-sm mb-2 text-slate-300 font-semibold">نوع العملية / Transaction
+                                Type *</label>
+                            <select id="cash-fund-transaction-type" onchange="toggleCashFundSupplierField()"
+                                class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500 font-semibold">
+                                <option value="">Select / اختر العملية</option>
+                                <option value="receipt">مقبوضات (Collections / Receipts) ── دخول</option>
+                                <option value="payment">مدفوعات (Disbursements / Payments) ── خروج</option>
+                            </select>
+                        </div>
+                        <div class="lg:col-span-1">
+                            <label class="block text-sm mb-2 text-slate-300 font-semibold">المبلغ / Amount *</label>
+                            <input type="number" step="0.01" id="cash-fund-amount" min="0"
+                                class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500 font-semibold"
+                                placeholder="0.00">
+                        </div>
+                        <div class="lg:col-span-1">
+                            <label class="block text-sm mb-2 text-slate-300 font-semibold">
+                                اسم المورد / Supplier
+                                <!-- <span id="supplier-required-star" class="text-slate-500">(للمدفوعات فقط)</span> -->
+                            </label>
+                            <select id="cash-fund-supplier" disabled
+                                class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500 disabled:opacity-50 disabled:cursor-not-allowed">
+                                <option value="">Select Supplier / اختر المورد</option>
+                            </select>
+                        </div>
+                        <div class="lg:col-span-1">
+                            <label class="block text-sm mb-2 text-slate-300 font-semibold">ملاحظات / Notes</label>
+                            <input type="text" id="cash-fund-notes"
+                                class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500"
+                                placeholder="سياق العملية...">
+                        </div>
+                        <div class="lg:col-span-1 flex items-end">
+                            <button onclick="recordFinancialTransaction()"
+                                class="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-bold py-3 rounded-lg transition-all shadow-lg shadow-blue-900/50 border-t-2 border-t-blue-400">
+                                💰 تسجيل المعاملة المالية
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Transaction History Table (Dual-Flow Ledger) -->
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="font-semibold text-slate-300">سجل حركة الصندوق / Cash Fund Transaction Ledger</h4>
+                        <div class="flex gap-2 text-xs">
+                            <span
+                                class="px-2 py-1 bg-green-900 bg-opacity-40 text-green-400 rounded-lg border border-green-700 border-opacity-50">مقبوضات
+                                Receipts: <span id="sum-receipts" class="font-bold">0.00</span></span>
+                            <span
+                                class="px-2 py-1 bg-red-900 bg-opacity-40 text-red-400 rounded-lg border border-red-700 border-opacity-50">مدفوعات
+                                Payments: <span id="sum-payments" class="font-bold">0.00</span></span>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto rounded-lg border border-slate-700">
+                        <table class="w-full text-sm">
+                            <thead class="bg-slate-700">
+                                <tr>
+                                    <th class="px-4 py-3 text-right text-xs text-slate-400">ID</th>
+                                    <th class="px-4 py-3 text-right text-xs text-slate-400">النوع / Type</th>
+                                    <th class="px-4 py-3 text-right text-xs text-slate-400">المبلغ / Amount</th>
+                                    <th class="px-4 py-3 text-right text-xs text-slate-400">المورد / Supplier</th>
+                                    <th class="px-4 py-3 text-right text-xs text-slate-400">التاريخ والوقت / DateTime
+                                    </th>
+                                    <th class="px-4 py-3 text-right text-xs text-slate-400">ملاحظات / Notes</th>
+                                    <th class="px-4 py-3 text-right text-xs text-slate-400">الإجراء / Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cash-fund-history-table"></tbody>
+                            <tfoot id="cash-fund-history-footer"
+                                class="bg-blue-900 bg-opacity-40 border-t-2 border-blue-500"></tfoot>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700">
+                    <h3 class="text-xl font-semibold mb-6 text-red-400">جدول المواد الحرجة (الكمية أقل من 3 قطع)</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead class="bg-slate-700">
+                                <tr>
+                                    <th class="px-4 py-2 text-right">Code / كود المنتج</th>
+                                    <th class="px-4 py-2 text-right">Name / الاسم</th>
+                                    <th class="px-4 py-2 text-right">Available Qty / الكمية المتوفرة</th>
+                                </tr>
+                            </thead>
+                            <tbody id="critical-stock-table"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Invoice Modal -->
+    <div id="invoice-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700 max-w-2xl w-full mx-4">
+            <h2 class="text-2xl font-bold text-blue-400 mb-6 text-center">Sales Invoice / فاتورة مبيعات</h2>
+            <div id="invoice-content"></div>
+            <div class="mt-8 flex gap-4 no-print">
+                <button onclick="printInvoice()"
+                    class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition-all">
+                    Print Invoice / طباعة الفاتورة
+                </button>
+                <button onclick="closeInvoiceModal()"
+                    class="flex-1 bg-slate-600 hover:bg-slate-700 text-white font-semibold py-3 rounded-lg transition-all">
+                    Close / إغلاق
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Processing Modal -->
+    <div id="processing-modal" class="fixed inset-0 bg-black bg-opacity-70 hidden items-center justify-center z-50">
+        <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700 max-w-md w-full mx-4">
+            <h2 class="text-2xl font-bold text-blue-400 mb-6 text-center">AI Processing Engine</h2>
+            <div id="processing-steps" class="space-y-3 mb-6"></div>
+            <div class="w-full bg-slate-700 rounded-full h-3 mb-4">
+                <div id="processing-progress"
+                    class="bg-gradient-to-r from-blue-500 to-purple-500 h-3 rounded-full transition-all duration-300"
+                    style="width: 0%"></div>
+            </div>
+            <div class="flex items-center justify-center gap-3">
+                <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500"></div>
+                <span class="text-slate-300">Processing, please wait...</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kanban Card Details Modal -->
+    <div id="card-details-modal" class="fixed inset-0 bg-black bg-opacity-70 hidden items-center justify-center z-50">
+        <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700 max-w-lg w-full mx-4">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-blue-400">تفاصيل العميل / Customer Details</h2>
+                <button onclick="closeCardDetailsModal()"
+                    class="text-slate-400 hover:text-white text-2xl">&times;</button>
+            </div>
+            <div id="card-details-content"></div>
+        </div>
+    </div>
+
+    <!-- Material Details & Statistics Modal -->
+    <div id="material-details-modal"
+        class="fixed inset-0 bg-black bg-opacity-70 hidden items-center justify-center z-50">
+        <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700 max-w-2xl w-full mx-4">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-blue-400">تفاصيل وإحصائيات المادة</h2>
+                <button onclick="closeMaterialDetailsModal()"
+                    class="text-slate-400 hover:text-white text-2xl">&times;</button>
+            </div>
+            <div id="material-details-content"></div>
+        </div>
+    </div>
+
+    <!-- Itemized Invoice Details Modal (for Sales & Purchases) -->
+    <div id="itemized-details-modal"
+        class="fixed inset-0 bg-black bg-opacity-70 hidden items-center justify-center z-50">
+        <div
+            class="bg-slate-800 p-8 rounded-2xl border border-slate-700 max-w-3xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-6">
+                <h2 id="itemized-modal-title" class="text-2xl font-bold text-blue-400">تفاصيل الفاتورة</h2>
+                <button onclick="closeItemizedDetailsModal()"
+                    class="text-slate-400 hover:text-white text-3xl w-10 h-10 rounded-lg bg-slate-700 hover:bg-slate-600 flex items-center justify-center transition-all"
+                    title="Close / إغلاق">
+                    &times;
+                </button>
+            </div>
+            <div id="itemized-modal-summary" class="mb-6"></div>
+            <div class="overflow-x-auto rounded-lg border border-slate-700">
+                <table class="w-full text-sm">
+                    <thead class="bg-blue-900 bg-opacity-40">
+                        <tr>
+                            <th class="px-4 py-3 text-right">#</th>
+                            <th class="px-4 py-3 text-right">Product Name / اسم المنتج</th>
+                            <th class="px-4 py-3 text-right">Quantity / الكمية</th>
+                            <th class="px-4 py-3 text-right">Unit Price / سعر الوحدة</th>
+                            <th class="px-4 py-3 text-right">Subtotal / المجموع الفرعي</th>
+                        </tr>
+                    </thead>
+                    <tbody id="itemized-modal-tablebody"></tbody>
+                    <tfoot id="itemized-modal-tablefoot" class="bg-blue-900 bg-opacity-30 border-t-2 border-blue-500">
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cash Fund Transaction Details Modal (Audit Trail / تفاصيل المعاملة المالية) -->
+    <div id="cash-transaction-modal"
+        class="fixed inset-0 bg-black bg-opacity-70 hidden items-center justify-center z-50">
+        <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700 max-w-2xl w-full mx-4">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-amber-400">تفاصيل المعاملة المالية</h2>
+                <button onclick="closeCashTransactionModal()"
+                    class="text-slate-400 hover:text-white text-3xl w-10 h-10 rounded-lg bg-slate-700 hover:bg-slate-600 flex items-center justify-center transition-all"
+                    title="Close / إغلاق">
+                    &times;
+                </button>
+            </div>
+            <div id="cash-transaction-modal-content" class="space-y-3"></div>
+        </div>
+    </div>
+
+    <!-- Post-Save Purchase Pricing Editor Modal (Spec #2: تعديل الأسعار) -->
+    <div id="purchase-pricing-editor-modal"
+        class="fixed inset-0 bg-black bg-opacity-75 hidden items-center justify-center z-50 overflow-y-auto">
+        <div
+            class="bg-slate-800 p-8 rounded-2xl border-2 border-amber-600 max-w-4xl w-full mx-4 my-10 shadow-2xl shadow-amber-900/40">
+            <div class="flex items-center justify-between mb-5">
+                <h2 class="text-2xl font-bold text-amber-400">
+                    🛠️ تعديل أسعار فاتورة الشراء - POST-SAVE PRICING MODIFICATION
+                </h2>
+                <button onclick="closePurchasePricingEditor()"
+                    class="text-slate-400 hover:text-white text-3xl w-10 h-10 rounded-lg bg-slate-700 hover:bg-red-700 flex items-center justify-center transition-all"
+                    title="Close / إغلاق">
+                    &times;
+                </button>
+            </div>
+            <!-- Editor Header Summary -->
+            <div id="purchase-pricing-editor-header" class="grid grid-cols-1 md:grid-cols-4 gap-3 mb-6"></div>
+            <!-- Editor Table -->
+            <div class="overflow-x-auto rounded-xl border border-slate-700 mb-5">
+                <table class="w-full text-sm">
+                    <thead class="bg-slate-700">
+                        <tr>
+                            <th class="px-4 py-3 text-right">#</th>
+                            <th class="px-4 py-3 text-right">Product / المنتج</th>
+                            <th class="px-4 py-3 text-right">Quantity / الكمية (قابلة للتعديل)</th>
+                            <th class="px-4 py-3 text-right bg-amber-900 bg-opacity-30">سعر رأس المال القديم</th>
+                            <th class="px-4 py-3 text-right bg-amber-900 bg-opacity-30">سعر رأس المال الجديد*</th>
+                            <th class="px-4 py-3 text-right bg-blue-900 bg-opacity-30">سعر المبيع القديم</th>
+                            <th class="px-4 py-3 text-right bg-blue-900 bg-opacity-30">سعر المبيع الجديد*</th>
+                            <th class="px-4 py-3 text-right bg-green-900 bg-opacity-25">Subtotal الجديد</th>
+                        </tr>
+                    </thead>
+                    <tbody id="purchase-pricing-editor-table"></tbody>
+                    <tfoot id="purchase-pricing-editor-footer" class="bg-slate-700 border-t-4 border-amber-500"></tfoot>
+                </table>
+            </div>
+            <!-- Save / Cancel Buttons -->
+            <div class="flex items-center justify-between gap-4">
+                <div id="purchase-pricing-editor-warning" class="flex-1 text-sm text-slate-400"></div>
+                <div class="flex gap-3 flex-shrink-0">
+                    <button onclick="closePurchasePricingEditor()"
+                        class="px-6 py-3 bg-slate-600 hover:bg-slate-500 text-white font-semibold rounded-lg transition-all">
+                        إلغاء
+                    </button>
+                    <button onclick="savePurchasePricingEdits()"
+                        class="px-8 py-3 bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 text-white font-bold rounded-lg transition-all shadow-lg shadow-amber-900/40 border-t-2 border-t-amber-400">
+                        💾 حفظ الأسعار الجديدة & إعادة حساب المؤشرات المالية
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast"
+        class="fixed top-6 left-1/2 -translate-x-1/2 max-w-2xl w-[90%] px-8 py-5 rounded-2xl shadow-2xl shadow-black/60 z-[9999] transition-all duration-700 ease-out opacity-0 translate-y-[-30px] scale-95 text-center border-2 hidden">
+        <div class="flex items-center justify-center gap-4">
+            <span id="toast-icon" class="text-3xl"></span>
+            <span id="toast-message" class="text-lg font-bold tracking-wide"></span>
+        </div>
+    </div>
+
+    <script src="js/script.js" defer></script>
+</body>
+
+</html>

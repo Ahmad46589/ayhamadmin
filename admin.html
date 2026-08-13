@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم المدير - نظام إدارة المستودعات</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+    <div class="admin-shell">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-logo" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                </div>
+                <div class="brand-meta">
+                    <h1>لوحة تحكم المدير</h1>
+                    <p>CRM - Advanced Inventory Suite</p>
+                </div>
+            </div>
+            <nav class="sidebar-nav" aria-label="التنقل الرئيسي">
+                <button type="button" class="nav-link active" data-target="section-warehouses">
+                    <span class="nav-icon">🏗️</span>
+                    <span>إدارة المستودعات</span>
+                </button>
+                <button type="button" class="nav-link" data-target="section-filter">
+                    <span class="nav-icon">🗂️</span>
+                    <span>فلترة المستودعات</span>
+                </button>
+                <button type="button" class="nav-link" data-target="section-purchases">
+                    <span class="nav-icon">🧾</span>
+                    <span>سجل فواتير الشراء</span>
+                </button>
+                <button type="button" class="nav-link" data-target="section-inventory">
+                    <span class="nav-icon">📦</span>
+                    <span>سجل المخزون</span>
+                </button>
+                <button type="button" class="nav-link" data-target="section-sales">
+                    <span class="nav-icon">💳</span>
+                    <span>سجل المبيعات</span>
+                </button>
+                <button type="button" class="nav-link" data-target="section-suppliers">
+                    <span class="nav-icon">🤝</span>
+                    <span>سجل الموردين</span>
+                </button>
+                <button type="button" class="nav-link" data-target="section-analysis">
+                    <span class="nav-icon">📊</span>
+                    <span>دراسة حركة المبيعات</span>
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="session-card" id="admin-session-card">
+                    <div class="session-avatar">مدير</div>
+                    <div class="session-info">
+                        <strong id="admin-username">admin</strong>
+                        <span>صلاحية مدير النظام</span>
+                    </div>
+                </div>
+                <button type="button" id="logout-btn" class="logout-btn">تسجيل الخروج</button>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="admin-main">
+            <header class="admin-topbar">
+                <div>
+                    <h2>لوحة التحكم الإدارية</h2>
+                    <p>متابعة شاملة لأداء المستودعات وحركة المبيعات والمشتريات</p>
+                </div>
+                <div class="topbar-actions">
+                    <button type="button" id="refresh-btn" class="btn btn-secondary">
+                        🔄 تحديث البيانات
+                    </button>
+                    <button type="button" id="logout-btn-top" class="btn btn-danger">
+                        🚪 خروج
+                    </button>
+                </div>
+            </header>
+
+            <!-- SECTION 0: WAREHOUSE MANAGEMENT (CREATE + EDIT + TABLE) -->
+            <section id="section-warehouses" class="admin-section">
+                <div class="section-card">
+                    <div class="section-header">
+                        <h3 class="section-title">إضافة مستودع</h3>
+                        <span class="section-count" id="warehouse-count-badge">0 مستودع</span>
+                    </div>
+                    <p id="warehouse-empty-hint" class="form-hint">لا توجد مستودعات مضافة حالياً. يرجى إضافة أول مستودع
+                        من خلال النموذج أدناه.</p>
+                    <form id="warehouse-form" class="warehouse-form" novalidate>
+                        <input type="hidden" id="warehouse-id" value="">
+                        <div class="form-grid">
+                            <label class="field field-required">
+                                <span>اسم المستودع</span>
+                                <input type="text" id="warehouse-name" class="input" placeholder="مثال: مستودع دمشق"
+                                    required>
+                            </label>
+                            <label class="field field-required">
+                                <span>اسم المسؤول</span>
+                                <input type="text" id="warehouse-manager" class="input"
+                                    placeholder="مثال: أحمد عبدالله" required>
+                            </label>
+                            <label class="field field-required">
+                                <span>اسم المستخدم</span>
+                                <input type="text" id="warehouse-username" class="input"
+                                    placeholder="مثال: wh_damascus" autocomplete="username" required>
+                            </label>
+                            <label class="field field-required">
+                                <span>كلمة السر</span>
+                                <input type="password" id="warehouse-password" class="input"
+                                    placeholder="مثال: StrongPass123" autocomplete="new-password" required>
+                            </label>
+                            <label class="field">
+                                <span>الموقع</span>
+                                <input type="text" id="warehouse-location" class="input"
+                                    placeholder="مثال: دمشق - المزة">
+                            </label>
+                            <label class="field">
+                                <span>رقم الهاتف</span>
+                                <input type="tel" id="warehouse-phone" class="input"
+                                    placeholder="مثال: +963 11 123 4567">
+                            </label>
+                            <label class="field">
+                                <span>البريد الإلكتروني</span>
+                                <input type="email" id="warehouse-email" class="input"
+                                    placeholder="مثال: damascus@warehouse.com">
+                            </label>
+                            <label class="field">
+                                <span>العنوان</span>
+                                <input type="text" id="warehouse-address" class="input"
+                                    placeholder="مثال: شارع بغداد، مقابل الصالة الرياضية">
+                            </label>
+                            <label class="field col-span-2">
+                                <span>الوصف</span>
+                                <input type="text" id="warehouse-description" class="input"
+                                    placeholder="مثال: مستودع رئيسي للمنتجات الجافة">
+                            </label>
+                            <label class="field col-span-2">
+                                <span>الملاحظات الإضافية</span>
+                                <input type="text" id="warehouse-notes" class="input"
+                                    placeholder="باقي المعلومات الخاصة بالهوية الشخصية الخاصة بالمستودع">
+                            </label>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" id="warehouse-reset-btn" class="btn btn-secondary">إعادة
+                                تعيين</button>
+                            <button type="submit" class="btn btn-primary">
+                                <span id="warehouse-submit-label">إضافة المستودع</span>
+                            </button>
+                        </div>
+                        <p id="warehouse-form-error" class="form-error" role="alert" aria-live="polite"></p>
+                        <p id="warehouse-form-success" class="form-success" role="status" aria-live="polite"></p>
+                    </form>
+                </div>
+
+                <div class="section-card">
+                    <div class="section-header">
+                        <h3 class="section-title">جدول المستودعات</h3>
+                        <span class="section-count" id="warehouses-table-count">0 مستودع</span>
+                    </div>
+                    <div id="warehouses-table-container">
+                        <div class="empty-state">
+                            <div class="empty-icon">🏗️</div>
+                            <p class="empty-text">لا توجد مستودعات مضافة حالياً.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 1: FILTER + INFO -->
+            <section id="section-filter" class="admin-section">
+                <div class="section-card">
+                    <h3 class="section-title">فلترة المستودعات</h3>
+                    <div class="filter-row">
+                        <label class="field">
+                            <span>اختيار المستودع</span>
+                            <select id="warehouse-select" class="select">
+                                <option value="">اختر المستودع ▼</option>
+                            </select>
+                        </label>
+                        <div class="filter-actions">
+                            <span id="selected-warehouse-label" class="selected-chip hidden">—</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-card" id="warehouse-info-card">
+                    <h3 class="section-title">معلومات المستودع</h3>
+                    <div id="warehouse-info" class="warehouse-empty-state">
+                        <div class="empty-state">
+                            <div class="empty-icon">🏢</div>
+                            <p class="empty-text">يرجى اختيار مستودع لعرض البيانات.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: PURCHASES -->
+            <section id="section-purchases" class="admin-section">
+                <div class="section-card">
+                    <div class="section-header">
+                        <h3 class="section-title">سجل فواتير الشراء</h3>
+                        <span class="section-count" id="purchases-count">0 فاتورة</span>
+                    </div>
+                    <div id="purchases-records">
+                        <div class="empty-state">
+                            <div class="empty-icon">🧾</div>
+                            <p class="empty-text">يرجى اختيار مستودع لعرض البيانات.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: INVENTORY -->
+            <section id="section-inventory" class="admin-section">
+                <div class="section-card">
+                    <div class="section-header">
+                        <h3 class="section-title">سجل المخزون</h3>
+                        <span class="section-count" id="inventory-count">0 صنف</span>
+                    </div>
+                    <div id="inventory-records">
+                        <div class="empty-state">
+                            <div class="empty-icon">📦</div>
+                            <p class="empty-text">يرجى اختيار مستودع لعرض البيانات.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4: SALES -->
+            <section id="section-sales" class="admin-section">
+                <div class="section-card">
+                    <div class="section-header">
+                        <h3 class="section-title">سجل المبيعات</h3>
+                        <span class="section-count" id="sales-count">0 عملية</span>
+                    </div>
+                    <div id="sales-records">
+                        <div class="empty-state">
+                            <div class="empty-icon">💳</div>
+                            <p class="empty-text">يرجى اختيار مستودع لعرض البيانات.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 5: SUPPLIERS -->
+            <section id="section-suppliers" class="admin-section">
+                <div class="section-card">
+                    <div class="section-header">
+                        <h3 class="section-title">سجل الموردين</h3>
+                        <span class="section-count" id="suppliers-count">0 مورد</span>
+                    </div>
+                    <div id="suppliers-records">
+                        <div class="empty-state">
+                            <div class="empty-icon">🤝</div>
+                            <p class="empty-text">يرجى اختيار مستودع لعرض البيانات.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 6: ANALYSIS -->
+            <section id="section-analysis" class="admin-section">
+                <div class="section-card">
+                    <h3 class="section-title">دراسة حركة المبيعات</h3>
+                    <div id="overall-analysis" class="analysis-cards"></div>
+                    <div class="section-sub-title">تفاصيل أداء المستودعات</div>
+                    <div class="table-wrapper">
+                        <table class="admin-table" id="warehouse-analysis-table">
+                            <thead>
+                                <tr>
+                                    <th>اسم المستودع</th>
+                                    <th>إجمالي المبيعات</th>
+                                    <th>إجمالي المشتريات</th>
+                                    <th>إجمالي الربح</th>
+                                    <th>صافي الربح</th>
+                                    <th>هامش الربح</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="admin-footer">
+                <span>© نظام إدارة المستودعات - مشروع تخرج</span>
+                <span>جميع الحقوق محفوظة</span>
+            </footer>
+        </main>
+    </div>
+
+    <script src="js/admin.js" defer></script>
+</body>
+
+</html>
